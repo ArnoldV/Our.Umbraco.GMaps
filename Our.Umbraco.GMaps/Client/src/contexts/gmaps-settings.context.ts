@@ -1,7 +1,7 @@
 import type { UmbControllerHost } from "@umbraco-cms/backoffice/controller-api";
 import { UmbContextBase } from "@umbraco-cms/backoffice/class-api";
-// import { UmbContextToken } from "@umbraco-cms/backoffice/context-api";
 import { GMapsSettingsRepository } from "../repository/settings.repository.js";
+import { GMAPS_SETTINGS_CONTEXT } from "./gmaps-settings.context-token.js";
 import type { GoogleMaps } from "../api/types.gen.js";
 
 /**
@@ -16,34 +16,31 @@ export interface SiteSettingsSource {
 export class GMapsSettingsContext extends UmbContextBase implements SiteSettingsSource {
   
   #repository: GMapsSettingsRepository;
-  #settings?: GoogleMaps;
+  // The in-flight (or settled) request, so callers that arrive while it is
+  // pending share it instead of each sending their own.
+  #settingsPromise?: Promise<GoogleMaps | undefined>;
 
   constructor(host: UmbControllerHost) {
-    super(host, 'GMapsSettingsContext');
+    super(host, GMAPS_SETTINGS_CONTEXT);
     this.#repository = new GMapsSettingsRepository(host);
   }
 
-  async getSettings(): Promise<GoogleMaps | undefined> {
-    if (!this.#settings) {
-      const result = await this.#repository.settings();
-      if (result.data) {
-        this.#settings = result.data;
-      }
-    }
-    return this.#settings;
+  getSettings(): Promise<GoogleMaps | undefined> {
+    this.#settingsPromise ??= this.#fetchSettings();
+    return this.#settingsPromise;
   }
 
   async refreshSettings(): Promise<GoogleMaps | undefined> {
-    this.#settings = undefined;
+    this.#settingsPromise = undefined;
     return this.getSettings();
+  }
+
+  async #fetchSettings(): Promise<GoogleMaps | undefined> {
+    const { data } = await this.#repository.settings();
+    // A failed request is not cached, so the next call retries.
+    if (!data) this.#settingsPromise = undefined;
+    return data;
   }
 }
 
 export default GMapsSettingsContext;
-
-
-// export const GMAPS_SETTINGS_CONTEXT = new UmbContextToken<GMapsSettingsContext>(
-//   'GMapsSettingsContext'
-// );
-
-// export { GMapsSettingsContext as api };
