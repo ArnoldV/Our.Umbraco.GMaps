@@ -36,7 +36,7 @@ import type { ApiKeySource } from '../core/api-key-notices.js';
 import { GMAPS_MARKER_DRAWER_MODAL } from './marker-drawer/marker-drawer.token.js';
 import { onGoogleMapsAuthFailure } from '../google-maps-auth.js';
 import type { AuthFailureSource } from '../google-maps-auth.js';
-import { GMapsSettingsContext } from '../contexts/gmaps-settings.context.js';
+import { GMAPS_SETTINGS_CONTEXT } from '../contexts/gmaps-settings.context-token.js';
 import type { SiteSettingsSource } from '../contexts/gmaps-settings.context.js';
 
 const elementName = 'gmaps-multi-marker';
@@ -68,7 +68,7 @@ export default class GMapsMultiMarkerEditorElement
 
   /** The site-wide settings this datatype's configuration overrides. */
   @property({ attribute: false })
-  public site: SiteSettingsSource = new GMapsSettingsContext(this);
+  public site?: SiteSettingsSource;
 
   /** How this editor learns that Google rejected the key. Injectable for tests. */
   @property({ attribute: false })
@@ -305,7 +305,8 @@ export default class GMapsMultiMarkerEditorElement
   }
 
   async #applyServerSettings() {
-    const serverConfig = await this.site.getSettings().catch(() => undefined);
+    const site = this.site ?? (await this.getContext(GMAPS_SETTINGS_CONTEXT));
+    const serverConfig = await site?.getSettings().catch(() => undefined);
     if (!serverConfig) return;
 
     if (!this._apiKey && serverConfig.apiKey) {

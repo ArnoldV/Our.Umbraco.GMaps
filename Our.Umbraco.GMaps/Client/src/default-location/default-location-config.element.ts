@@ -12,7 +12,7 @@ import { MapSurfaceController } from '../controllers/map-surface.controller.js';
 import { formatCoordinates, parseCoordinates, toNumber } from '../core/coordinates.js';
 import { DEFAULT_LOCATION } from '../types.js';
 import type { Location } from '../types.js';
-import { GMapsSettingsContext } from '../contexts/gmaps-settings.context.js';
+import { GMAPS_SETTINGS_CONTEXT } from '../contexts/gmaps-settings.context-token.js';
 import type { SiteSettingsSource } from '../contexts/gmaps-settings.context.js';
 import { onGoogleMapsAuthFailure } from '../google-maps-auth.js';
 import type { AuthFailureSource } from '../google-maps-auth.js';
@@ -48,7 +48,7 @@ export default class GmapsDefaultLocationConfigElement
 
   /** The site-wide settings this datatype's configuration overrides. */
   @property({ attribute: false })
-  public site: SiteSettingsSource = new GMapsSettingsContext(this);
+  public site?: SiteSettingsSource;
 
   /** How this editor learns that Google rejected the key. Injectable for tests. */
   @property({ attribute: false })
@@ -170,7 +170,8 @@ export default class GmapsDefaultLocationConfigElement
 
   async #readSiteSettings(): Promise<GoogleMaps | undefined> {
     try {
-      return await this.site.getSettings();
+      const site = this.site ?? (await this.getContext(GMAPS_SETTINGS_CONTEXT));
+      return await site?.getSettings();
     } catch {
       // A site with no settings endpoint reachable is not a reason to refuse to
       // render; the datatype's own configuration may be all that is needed.
