@@ -11,7 +11,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <UmbracoCmsVersion>[18.0.1,19.0.0)</UmbracoCmsVersion>
-    <Version>18.1.1</Version>
+    <Version>18.2.2</Version>
     <Description>Google Maps with autocomplete property editor for Umbraco 18</Description>
     <DefineConstants>$(DefineConstants);UMBRACO_18</DefineConstants>
 
