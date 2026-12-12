@@ -41,8 +41,12 @@
       <Site>$(MSBuildThisFileDirectory)Our.Umbraco.GMaps.UmbracoV17/Our.Umbraco.GMaps.UmbracoV17.csproj</Site>
     </PackageFlavour>
     <PackageFlavour Include="18">
-      <Project>$(MSBuildThisFileDirectory)Our.Umbraco.GMaps/Our.Umbraco.GMaps.csproj</Project>
+      <Project>$(MSBuildThisFileDirectory)Our.Umbraco.GMaps/Our.Umbraco.GMaps.V18.csproj</Project>
       <Site>$(MSBuildThisFileDirectory)Our.Umbraco.GMaps.UmbracoV18/Our.Umbraco.GMaps.UmbracoV18.csproj</Site>
+    </PackageFlavour>
+    <PackageFlavour Include="19">
+      <Project>$(MSBuildThisFileDirectory)Our.Umbraco.GMaps/Our.Umbraco.GMaps.csproj</Project>
+      <Site>$(MSBuildThisFileDirectory)Our.Umbraco.GMaps.UmbracoV19/Our.Umbraco.GMaps.UmbracoV19.csproj</Site>
     </PackageFlavour>
   </ItemGroup>
 

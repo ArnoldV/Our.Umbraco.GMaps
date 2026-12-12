@@ -1,14 +1,15 @@
 <!--
   The Umbraco 17 flavour. Everything shared lives in Our.Umbraco.GMaps.props.
 
-  Deliberately in the same directory as the Umbraco 18 project: static web asset discovery
+  Deliberately in the same directory as the other flavours: static web asset discovery
   is hardcoded to $(MSBuildProjectDirectory)\wwwroot, so a project in its own folder with
-  linked source would ship no App_Plugins assets. Directory.Build.props keeps the two
-  projects' obj/ and bin/ apart.
+  linked source would ship no App_Plugins assets. Directory.Build.props keeps each
+  project's obj/ and bin/ apart.
 -->
 <Project Sdk="Microsoft.NET.Sdk.Razor">
 
   <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
     <UmbracoCmsVersion>[17.0.0,18.0.0)</UmbracoCmsVersion>
     <Version>17.2.1</Version>
     <Description>Google Maps with autocomplete property editor for Umbraco 17</Description>
