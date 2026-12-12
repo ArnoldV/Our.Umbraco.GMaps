@@ -1,5 +1,6 @@
 using Microsoft.Extensions.Logging;
 using NPoco;
+using System.Globalization;
 using System.Text.Json;
 using Umbraco.Cms.Infrastructure.Migrations;
 using Umbraco.Cms.Infrastructure.Persistence.Dtos;
@@ -77,7 +78,7 @@ internal sealed class MigrateLegacyData(IMigrationContext context, ILogger<Migra
         }
     }
 
-    private static string? TransformJson(string? rawJson)
+    internal static string? TransformJson(string? rawJson)
     {
         if (string.IsNullOrWhiteSpace(rawJson)) return null;
         try
@@ -110,7 +111,7 @@ internal sealed class MigrateLegacyData(IMigrationContext context, ILogger<Migra
                 if (conf.TryGetProperty("zoom", out var z))
                 {
                     if (z.ValueKind == JsonValueKind.Number) zoom = z.GetInt32();
-                    else if (int.TryParse(z.GetString(), out var zi)) zoom = zi;
+                    else if (int.TryParse(z.GetString(), NumberStyles.Integer, CultureInfo.InvariantCulture, out var zi)) zoom = zi;
                 }
                 if (conf.TryGetProperty("maptype", out var t)) mapType = t.GetString() ?? "Roadmap";
             }
@@ -131,6 +132,10 @@ internal sealed class MigrateLegacyData(IMigrationContext context, ILogger<Migra
     {
         if (string.IsNullOrWhiteSpace(point)) return null;
         var parts = point.Split(',');
-        return parts.Length >= 2 && double.TryParse(parts[0], out var lat) && double.TryParse(parts[1], out var lng) ? new { lat, lng } : null;
+        // Legacy values are always written with '.' as the decimal separator, so never use the process culture.
+        return parts.Length >= 2
+            && double.TryParse(parts[0], NumberStyles.Float, CultureInfo.InvariantCulture, out var lat)
+            && double.TryParse(parts[1], NumberStyles.Float, CultureInfo.InvariantCulture, out var lng)
+            ? new { lat, lng } : null;
     }
 }
