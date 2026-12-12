@@ -7,7 +7,7 @@ import { UmbElementMixin } from '@umbraco-cms/backoffice/element-api';
 import { UmbTextStyles } from '@umbraco-cms/backoffice/style';
 import { Address, DEFAULT_LOCATION, Location, Map, MapType, PropertyMappingValue } from '../types';
 import { UmbChangeEvent } from '@umbraco-cms/backoffice/event';
-import { GMapsSettingsContext } from '../contexts/gmaps-settings.context.js';
+import { GMAPS_SETTINGS_CONTEXT } from '../contexts/gmaps-settings.context-token.js';
 import type { SiteSettingsSource } from '../contexts/gmaps-settings.context.js';
 import { GMapsPropertyMappingController } from './property-mapping/property-mapping.controller.js';
 import type { GMapsInboundLookupRequest } from './property-mapping/property-mapping.controller.js';
@@ -31,7 +31,7 @@ import type { ApiKeySource } from '../core/api-key-notices.js';
 export default class GmapsPropertyEditorUiElement extends UmbElementMixin(LitElement) implements UmbPropertyEditorUiElement {
   /** The site-wide settings this datatype's configuration overrides. */
   @property({ attribute: false })
-  public site: SiteSettingsSource = new GMapsSettingsContext(this);
+  public site?: SiteSettingsSource;
 
   /** How this editor learns that Google rejected the key. Injectable for tests. */
   @property({ attribute: false })
@@ -266,7 +266,8 @@ export default class GmapsPropertyEditorUiElement extends UmbElementMixin(LitEle
 
   /** Fills the gaps the datatype configuration left with the site-wide settings. */
   async #applyServerSettings() {
-    const serverConfig = await this.site.getSettings().catch(() => undefined);
+    const site = this.site ?? (await this.getContext(GMAPS_SETTINGS_CONTEXT));
+    const serverConfig = await site?.getSettings().catch(() => undefined);
     if (!serverConfig) return;
 
     if ((!this._apiKey || this._apiKey === '') && serverConfig.apiKey) {

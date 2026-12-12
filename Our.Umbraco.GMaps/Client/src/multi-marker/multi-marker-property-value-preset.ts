@@ -1,7 +1,7 @@
-import type { UmbControllerHost } from '@umbraco-cms/backoffice/controller-api';
+import { UmbControllerBase } from '@umbraco-cms/backoffice/class-api';
 import type { UmbPropertyValuePreset } from '@umbraco-cms/backoffice/property';
 import type { UmbPropertyEditorConfig } from '@umbraco-cms/backoffice/property-editor';
-import { GMapsSettingsRepository } from '../repository/settings.repository.js';
+import { GMAPS_SETTINGS_CONTEXT } from '../contexts/gmaps-settings.context-token.js';
 import { DEFAULT_LOCATION } from '../types.js';
 import type { Location, MapType, MultiMap } from '../types.js';
 import { parseCoordinates } from '../core/coordinates.js';
@@ -12,14 +12,9 @@ import { parseCoordinates } from '../core/coordinates.js';
  * then appsettings GoogleMaps/DefaultLocation, then {@link DEFAULT_LOCATION}.
  */
 export class GMapsMultiMarkerValuePreset
+  extends UmbControllerBase
   implements UmbPropertyValuePreset<MultiMap, UmbPropertyEditorConfig>
 {
-  #host: UmbControllerHost;
-
-  constructor(host: UmbControllerHost) {
-    this.#host = host;
-  }
-
   async processValue(
     value: MultiMap | undefined,
     config: UmbPropertyEditorConfig,
@@ -30,9 +25,10 @@ export class GMapsMultiMarkerValuePreset
       config.find((x) => x.alias === 'location')?.value?.toString(),
     );
     if (!coordinates) {
-      const settings = await new GMapsSettingsRepository(this.#host).settings();
+      const context = await this.getContext(GMAPS_SETTINGS_CONTEXT);
+      const settings = await context?.getSettings();
       coordinates =
-        parseCoordinates(settings.data?.defaultLocation ?? undefined) ?? DEFAULT_LOCATION;
+        parseCoordinates(settings?.defaultLocation ?? undefined) ?? DEFAULT_LOCATION;
     }
 
     return {
@@ -44,8 +40,6 @@ export class GMapsMultiMarkerValuePreset
       },
     };
   }
-
-  destroy(): void {}
 }
 
 export { GMapsMultiMarkerValuePreset as api };
