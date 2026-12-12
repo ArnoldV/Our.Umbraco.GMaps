@@ -10,6 +10,18 @@ entry. See [Supporting Umbraco 17 and Umbraco 18](multi-version-support.md).
 > This page is mirrored at [Change log](https://github.com/ArnoldV/Our.Umbraco.GMaps/wiki/Change-Log) in the wiki, which is
 > where the rest of the documentation lives. Update both when adding an entry.
 
+## 17.3.2 / 18.2.2
+
+* Fixed — upgrading from GMaps 3.x (Umbraco 13) on a server whose culture is not English no longer
+  corrupts the migrated coordinates. The legacy data migration parsed `"52.3702, 4.8952"` with the
+  process culture, so under `nl-NL` or `de-DE` it stored `523702, 48952`, and under `fr-FR` it
+  dropped the point. Coordinates and zoom are now always parsed with the invariant culture. Values
+  already migrated with the wrong numbers are not repaired automatically. Resolves
+  [#285](https://github.com/ArnoldV/Our.Umbraco.GMaps/issues/285)
+* The backoffice now fetches the GMaps settings once and shares them. Previously every map editor,
+  and every culture or segment of a variant map property, sent its own settings request. Resolves
+  [#286](https://github.com/ArnoldV/Our.Umbraco.GMaps/issues/286)
+
 ## 17.3.1 / 18.2.1
 
 * Fixed — a datatype whose **Google API Key** field was filled in and then cleared no longer blanks
