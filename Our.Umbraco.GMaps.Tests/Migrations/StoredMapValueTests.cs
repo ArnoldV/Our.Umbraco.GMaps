@@ -1,4 +1,5 @@
 using Our.Umbraco.GMaps.Migrations.Upgrade;
+using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
@@ -220,5 +221,36 @@ public class StoredMapValueTests
 
         Assert.NotNull(once);
         Assert.Null(StoredMapValue.Repair(once, DefaultZoom));
+    }
+
+    // ---- Issue 285: legacy migration must not use the process culture ----------
+
+    [Theory]
+    [InlineData("nl-NL")]
+    [InlineData("de-DE")]
+    [InlineData("fr-FR")]
+    public void Legacy_migration_parses_coordinates_with_the_invariant_culture(string culture)
+    {
+        var original = CultureInfo.CurrentCulture;
+        try
+        {
+            CultureInfo.CurrentCulture = new CultureInfo(culture);
+
+            var migrated = MigrateLegacyData.TransformJson("""
+            {"address":{"latlng":"52.3702, 4.8952"},
+             "mapconfig":{"mapcenter":"52.3702, 4.8952","zoom":"12"}}
+            """);
+
+            var json = Assert.IsType<JsonObject>(JsonNode.Parse(migrated!));
+            Assert.Equal(52.3702, (double)json["address"]!["coordinates"]!["lat"]!);
+            Assert.Equal(4.8952, (double)json["address"]!["coordinates"]!["lng"]!);
+            Assert.Equal(52.3702, (double)json["mapconfig"]!["centerCoordinates"]!["lat"]!);
+            Assert.Equal(4.8952, (double)json["mapconfig"]!["centerCoordinates"]!["lng"]!);
+            Assert.Equal(12, (int)json["mapconfig"]!["zoom"]!);
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = original;
+        }
     }
 }
