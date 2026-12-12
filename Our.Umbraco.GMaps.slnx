@@ -2,6 +2,7 @@
   <Folder Name="/Demo Sites/">
     <Project Path="Our.Umbraco.GMaps.UmbracoV17/Our.Umbraco.GMaps.UmbracoV17.csproj" />
     <Project Path="Our.Umbraco.GMaps.UmbracoV18/Our.Umbraco.GMaps.UmbracoV18.csproj" />
+    <Project Path="Our.Umbraco.GMaps.UmbracoV19/Our.Umbraco.GMaps.UmbracoV19.csproj" />
   </Folder>
   <Folder Name="/Package/">
     <Project Path="Our.Umbraco.GMaps/Our.Umbraco.GMaps.csproj" />
