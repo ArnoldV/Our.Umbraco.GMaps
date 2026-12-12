@@ -8,12 +8,13 @@ Google Maps with autocomplete property editor for Umbraco including property val
 
 | Umbraco | Package version |
 | ------- | --------------- |
+| 19      | `19.x`          |
 | 18      | `18.x`          |
 | 17      | `17.x`          |
 | 14 - 16 | `5.x`           |
 | 10 - 13 | `3.0.5`         |
 
-Umbraco 17 and 18 are maintained in parallel, so fixes and features reach both.
+Umbraco 17, 18 and 19 are maintained in parallel, so fixes and features reach all three.
 
 ## Change log
 
