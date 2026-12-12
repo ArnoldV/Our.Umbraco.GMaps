@@ -53,6 +53,28 @@ jobs:
         echo "Umbraco ${{ matrix.umbraco-major }} flavour is version $version"
         echo "version=$version" >> $GITHUB_OUTPUT
 
+    # A release need not bump every flavour: 19.0.0 ships while 17 and 18 stay where they are. A
+    # flavour whose version is already released has nothing to publish, so its leg says so and
+    # stops, rather than failing on `gh release create` for a tag that exists. Any error other
+    # than "no such release" fails the leg, so an outage is never mistaken for "not released".
+    - name: Check whether v${{ steps.package_version.outputs.version }} is already released
+      id: released
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        VERSION: ${{ steps.package_version.outputs.version }}
+        MAJOR: ${{ matrix.umbraco-major }}
+      run: |
+        if gh api "repos/$GITHUB_REPOSITORY/releases/tags/v$VERSION" --jq .tag_name >/dev/null 2>"$RUNNER_TEMP/release-check.err"; then
+          echo "::notice title=Umbraco $MAJOR flavour not released::v$VERSION is already released, so this leg publishes nothing. Bump the Umbraco $MAJOR flavour's version to release it."
+          echo "released=true" >> "$GITHUB_OUTPUT"
+        elif grep -q "HTTP 404" "$RUNNER_TEMP/release-check.err"; then
+          echo "v$VERSION is not released yet; publishing it."
+          echo "released=false" >> "$GITHUB_OUTPUT"
+        else
+          cat "$RUNNER_TEMP/release-check.err" >&2
+          exit 1
+        fi
+
     - name: Check Version v${{ steps.package_version.outputs.version }} Pre-Release state
       id: check_prerelease
       run: |
@@ -67,14 +89,17 @@ jobs:
     # build.sh is the single source of truth for how this package is built: it builds the
     # backoffice client bundle, then builds and packs the selected Umbraco flavour.
     - name: Build and pack
+      if: steps.released.outputs.released == 'false'
       run: ./build.sh --major ${{ matrix.umbraco-major }} --configuration Release --output ${{ env.OUTPUT_PATH }}
 
     - name: Publish to NuGet
+      if: steps.released.outputs.released == 'false'
       run: dotnet nuget push ${{ env.OUTPUT_PATH }}*.nupkg -s https://api.nuget.org/v3/index.json --skip-duplicate --api-key ${{ secrets.NUGET_API_KEY }}
 
     # gh is preinstalled on GitHub-hosted runners. It replaces avakar/tag-and-release,
     # which is unmaintained, still runs on Node 12 and emits the removed ::set-output.
     - name: Create Release Tag v${{ steps.package_version.outputs.version }}
+      if: steps.released.outputs.released == 'false'
       id: release
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -90,6 +115,7 @@ jobs:
           --jq '"id=\(.id)\nhtml_url=\(.html_url)\nupload_url=\(.upload_url)"' >> "$GITHUB_OUTPUT"
 
     - name: Release information for v${{ steps.package_version.outputs.version }}
+      if: steps.released.outputs.released == 'false'
       run: |
         echo Release Id: ${{ steps.release.outputs.id }}
         echo Upload URL: ${{ steps.release.outputs.upload_url }}
