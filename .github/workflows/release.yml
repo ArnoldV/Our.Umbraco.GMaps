@@ -17,9 +17,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dotnet-version: ['10.x']
         # The package ships one flavour per supported Umbraco major, built from the same commit.
-        umbraco-major: ['17', '18']
+        umbraco-major: ['17', '18', '19']
 
     steps:
 
@@ -28,11 +27,14 @@ jobs:
       with:
         fetch-depth: 0
 
-    - name: Setup .NET Core SDK ${{ matrix.dotnet-version }}
+    # Umbraco 17 and 18 build on .NET 10, Umbraco 19 on .NET 11. Every leg gets both SDKs, which
+    # keeps the legs identical and lets the 19 leg run the tests against both flavours.
+    - name: Setup .NET SDKs
       uses: actions/setup-dotnet@v6
-
       with:
-        dotnet-version: ${{ matrix.dotnet-version }}
+        dotnet-version: |
+          10.x
+          11.x
 
     - name: Setup Node
       uses: actions/setup-node@v7
