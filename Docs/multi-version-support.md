@@ -150,20 +150,47 @@ dotnet run --project Our.Umbraco.GMaps.UmbracoV18
 dotnet run --project Our.Umbraco.GMaps.UmbracoV19
 ```
 
+## Releasing
+
+Merging to `master` runs `release.yml`, one leg per major. Each leg asks `build.proj` for its
+flavour's version and:
+
+* **refuses to build** if the version does not start with its own major — the Umbraco 19 project
+  at `18.2.3` would otherwise publish an Umbraco-19-only package as `18.2.3`, and nuget.org
+  packages can only be unlisted, never deleted;
+* **skips with a notice** if that version is already released, so a release that bumps only some
+  flavours (19.0.0 while 17 and 18 stay put) goes green. A notice for a flavour you meant to
+  release means its version was not bumped.
+
 ## Adding the next major
 
-1. Copy `Our.Umbraco.GMaps.csproj` to `Our.Umbraco.GMaps.V<old>.csproj` if the current default is
-   becoming the older flavour, then point the default project at the new major's target framework,
-   dependency range, version, description and `UMBRACO_<n>` symbol.
-2. Add a `PackageFlavour` row to `build.proj` mapping the major to its project file and demo site,
-   and add any new project file to both solutions.
-3. Add the major to the `umbraco-major` matrix in both workflows, and its .NET SDK to `setup-dotnet`
-   if it is a new one.
-4. Point the tests at it: `Our.Umbraco.GMaps.Tests` follows the default project; if the old default
-   has its own target framework, give it a `Our.Umbraco.GMaps.Tests.V<old>` project modelled on
-   `Our.Umbraco.GMaps.Tests.V18`, and run it in the `Test package` step of `build.yml`.
-5. Add a demo site for it, referencing the matching project file, on its own ports.
+Taking Umbraco 20 as the example, with 19 currently the default `Our.Umbraco.GMaps.csproj`:
+
+1. **Package projects.** Copy `Our.Umbraco.GMaps.csproj` to `Our.Umbraco.GMaps.V19.csproj` (the old
+   default becomes the older flavour, unchanged), then point `Our.Umbraco.GMaps.csproj` at 20: its
+   `TargetFramework`, `UmbracoCmsVersion` range, `Version` (`20.0.0`), `Description` and
+   `UMBRACO_20` symbol.
+2. **`build.proj`.** Repoint the **old** major's `PackageFlavour` row (19) at `V19.csproj` and its
+   own demo site, and add a row for 20 pointing at `Our.Umbraco.GMaps.csproj` and the new site.
+   Forgetting to repoint the old row makes both rows build 20, and 19 silently stops being packed.
+3. **Solutions.** Add `V19.csproj` under `/Package/` in both `Our.Umbraco.GMaps.slnx` and
+   `Our.Umbraco.GMaps.Release.slnx`.
+4. **Workflows.** Add `'20'` to the `umbraco-major` matrix in both workflows, and its .NET SDK to
+   `setup-dotnet` if it needs a new one.
+5. **Tests.** Set `Our.Umbraco.GMaps.Tests`' `TargetFramework` to 20's. If 19 keeps a target
+   framework of its own, add `Our.Umbraco.GMaps.Tests.V19`, modelled on
+   `Our.Umbraco.GMaps.Tests.V18` and referencing `V19.csproj`, and run it in `build.yml`'s
+   `Test package` step.
+6. **Demo sites.** Repoint the **old** demo site (`UmbracoV19`) at `V19.csproj`. Add
+   `Our.Umbraco.GMaps.UmbracoV20`, referencing `Our.Umbraco.GMaps.csproj`, on its own ports, and
+   its three lines in the root `.gitignore` (`umbraco/Data`, `appsettings-schema.*`,
+   `umbraco-package-schema.json`).
+7. **Docs.** The tables in this page, the version tables in `README.md` and `README.nuget.md`
+   (and the badge column in `README.md`), the `--major` help text in `build.sh` and `build.ps1`,
+   and a change log entry — mirrored in the wiki.
 
 Dropping a major is the same list in reverse: remove its project file, its `PackageFlavour` row,
-its matrix entry, any test project of its own and its demo site. Neither wrapper script needs
-touching either way.
+its matrix entry, any test project of its own, its demo site and its rows in the docs. Two
+`build.yml` steps run on one named leg only — `Test backoffice client` on `'18'` and
+`Test package` on `'19'` — so move them to a remaining major before dropping theirs, or they
+silently stop running.
