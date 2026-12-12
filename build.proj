@@ -66,7 +66,7 @@ Targets:
   Help                this message
 
 Properties:
-  UmbracoMajors       majors to build, semicolon separated. Default: $(SupportedMajors)
+  UmbracoMajors       majors to build, separated by %3B (an escaped semicolon). Default: $(SupportedMajors)
   Configuration       build configuration. Default: Release
   PackageOutputDir    where to write packages. Default: ./build-out
   BuildClient         build the client bundle. Default: true
@@ -82,7 +82,10 @@ build.sh and build.ps1 wrap this file with friendlier flags; see ./build.sh --he
 
   <Target Name="SelectFlavours">
     <ItemGroup>
-      <_RequestedMajor Condition="'$(UmbracoMajors)' != ''" Include="$(UmbracoMajors)" />
+      <!-- A ';' cannot reach this property raw from the command line (MSBuild reads it as the next
+           property), so the wrappers send it escaped as %3B. Unescape before splitting so both
+           forms, and a quoted "17;18", give one item per major. -->
+      <_RequestedMajor Condition="'$(UmbracoMajors)' != ''" Include="$([MSBuild]::Unescape($(UmbracoMajors)))" />
       <_RequestedMajor Condition="'$(UmbracoMajors)' == ''" Include="@(PackageFlavour)" />
       <_UnsupportedMajor Include="@(_RequestedMajor)" Exclude="@(PackageFlavour)" />
       <!-- Intersect by excluding the unrequested ones, which keeps the metadata. -->

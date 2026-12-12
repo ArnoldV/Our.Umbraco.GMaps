@@ -89,9 +89,14 @@ $arguments.Add("-t:$Target")
 $arguments.Add('-nologo')
 $arguments.Add('-verbosity:minimal')
 
+# 'pwsh -File build.ps1 -Major 17,18' (from cmd.exe or CI) passes one string, '17,18', not an
+# array, so split on commas as well.
+$majors = @($Major | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Select-Object -Unique)
+
 # 'all' means "whatever build.proj supports", expressed by leaving the property unset.
-if ($Major -notcontains 'all') {
-    $arguments.Add("-p:UmbracoMajors=$(($Major | Select-Object -Unique) -join ';')")
+if ($majors -notcontains 'all') {
+    # %3B, not ';': MSBuild would read a raw ';' on its command line as the start of another property.
+    $arguments.Add("-p:UmbracoMajors=$($majors -join '%3B')")
 }
 
 if ($Configuration) { $arguments.Add("-p:Configuration=$Configuration") }
