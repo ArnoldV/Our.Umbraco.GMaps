@@ -8,6 +8,7 @@
     <Project Path="Our.Umbraco.GMaps/Our.Umbraco.GMaps.V17.csproj" />
     <Project Path="Our.Umbraco.GMaps/Our.Umbraco.GMaps.V18.csproj" />
     <Project Path="Our.Umbraco.GMaps.Tests/Our.Umbraco.GMaps.Tests.csproj" />
+    <Project Path="Our.Umbraco.GMaps.Tests.V18/Our.Umbraco.GMaps.Tests.V18.csproj" />
     <File Path="Our.Umbraco.GMaps/Our.Umbraco.GMaps.props" />
   </Folder>
   <Folder Name="/Solution Items/">
