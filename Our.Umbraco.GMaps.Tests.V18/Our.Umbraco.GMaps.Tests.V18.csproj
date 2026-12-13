@@ -1,0 +1,24 @@
+<!--
+  Runs the tests in Our.Umbraco.GMaps.Tests against the Umbraco 18 flavour (net10.0). The test
+  sources live there and are compiled here by link; add new tests in Our.Umbraco.GMaps.Tests.
+  The Umbraco 17 flavour shares net10.0 and its code with 18, and is not tested separately.
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+
+  <Import Project="..\Our.Umbraco.GMaps.Tests\Our.Umbraco.GMaps.Tests.props" />
+
+  <ItemGroup>
+    <Compile Include="..\Our.Umbraco.GMaps.Tests\**\*.cs"
+             Exclude="..\Our.Umbraco.GMaps.Tests\obj\**;..\Our.Umbraco.GMaps.Tests\bin\**"
+             Link="%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Our.Umbraco.GMaps\Our.Umbraco.GMaps.V18.csproj" />
+  </ItemGroup>
+
+</Project>

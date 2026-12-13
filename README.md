@@ -12,23 +12,24 @@ Google Maps with autocomplete property editor for Umbraco including property val
      the release tags instead - release.yml only tags after `dotnet nuget push` succeeds, so a tag
      always corresponds to a published package. -->
 
-| Package | Umbraco 18 | Umbraco 17 | Downloads |
-| ------- | ---------- | ---------- | --------- |
-| Our.Umbraco.GMaps | [![Umbraco 18](https://img.shields.io/github/v/release/ArnoldV/Our.Umbraco.GMaps?filter=v18.*&label=Umbraco%2018&logo=nuget&color=004880)](https://www.nuget.org/packages/Our.Umbraco.GMaps) | [![Umbraco 17](https://img.shields.io/github/v/release/ArnoldV/Our.Umbraco.GMaps?filter=v17.*&label=Umbraco%2017&logo=nuget&color=004880)](https://www.nuget.org/packages/Our.Umbraco.GMaps) | [![NuGet downloads](https://img.shields.io/nuget/dt/Our.Umbraco.GMaps.svg)](https://www.nuget.org/packages/Our.Umbraco.GMaps) |
+| Package | Umbraco 19 | Umbraco 18 | Umbraco 17 | Downloads |
+| ------- | ---------- | ---------- | ---------- | --------- |
+| Our.Umbraco.GMaps | [![Umbraco 19](https://img.shields.io/github/v/release/ArnoldV/Our.Umbraco.GMaps?filter=v19.*&label=Umbraco%2019&logo=nuget&color=004880)](https://www.nuget.org/packages/Our.Umbraco.GMaps) | [![Umbraco 18](https://img.shields.io/github/v/release/ArnoldV/Our.Umbraco.GMaps?filter=v18.*&label=Umbraco%2018&logo=nuget&color=004880)](https://www.nuget.org/packages/Our.Umbraco.GMaps) | [![Umbraco 17](https://img.shields.io/github/v/release/ArnoldV/Our.Umbraco.GMaps?filter=v17.*&label=Umbraco%2017&logo=nuget&color=004880)](https://www.nuget.org/packages/Our.Umbraco.GMaps) | [![NuGet downloads](https://img.shields.io/nuget/dt/Our.Umbraco.GMaps.svg)](https://www.nuget.org/packages/Our.Umbraco.GMaps) |
 
 ## Supported Umbraco versions
 
 | Umbraco | Package version |
 | ------- | --------------- |
+| 19      | `19.x`          |
 | 18      | `18.x`          |
 | 17      | `17.x`          |
 | 14 - 16 | `5.x`           |
 | 10 - 13 | `3.0.5`         |
 
-Umbraco 17 and 18 are both supported from the same branch, with one package flavour each. To build
-everything — the backoffice client bundle and both package flavours — run `./build.sh` (or
+Umbraco 17, 18 and 19 are all supported from the same branch, with one package flavour each. To
+build everything — the backoffice client bundle and all three package flavours — run `./build.sh` (or
 `./build.ps1` on Windows) from the repo root. See
-[Supporting Umbraco 17 and Umbraco 18](Docs/multi-version-support.md) for the detail.
+[Supporting Umbraco 17, 18 and 19](Docs/multi-version-support.md) for the detail.
 
 ## Documentation
 
@@ -42,7 +43,7 @@ change log and the build notes are kept in this repository.
 | [Rendering & Styling Maps on the front end](https://github.com/ArnoldV/Our.Umbraco.GMaps/wiki/Rendering-&-Styling-Maps-on-the-front-end) | Turning a stored value into a map on your website |
 | [Troubleshooting](https://github.com/ArnoldV/Our.Umbraco.GMaps/wiki/Troubleshooting) | What each notice above the map means, and how to fix it |
 | [Change log](Docs/Change-Log.md) | Every notable change by release, and the breaking changes between majors |
-| [Supporting Umbraco 17 and Umbraco 18](Docs/multi-version-support.md) | How the repository builds one package flavour per Umbraco major |
+| [Supporting Umbraco 17, 18 and 19](Docs/multi-version-support.md) | How the repository builds one package flavour per Umbraco major |
 
 ## Features
 

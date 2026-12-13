@@ -41,8 +41,12 @@
       <Site>$(MSBuildThisFileDirectory)Our.Umbraco.GMaps.UmbracoV17/Our.Umbraco.GMaps.UmbracoV17.csproj</Site>
     </PackageFlavour>
     <PackageFlavour Include="18">
-      <Project>$(MSBuildThisFileDirectory)Our.Umbraco.GMaps/Our.Umbraco.GMaps.csproj</Project>
+      <Project>$(MSBuildThisFileDirectory)Our.Umbraco.GMaps/Our.Umbraco.GMaps.V18.csproj</Project>
       <Site>$(MSBuildThisFileDirectory)Our.Umbraco.GMaps.UmbracoV18/Our.Umbraco.GMaps.UmbracoV18.csproj</Site>
+    </PackageFlavour>
+    <PackageFlavour Include="19">
+      <Project>$(MSBuildThisFileDirectory)Our.Umbraco.GMaps/Our.Umbraco.GMaps.csproj</Project>
+      <Site>$(MSBuildThisFileDirectory)Our.Umbraco.GMaps.UmbracoV19/Our.Umbraco.GMaps.UmbracoV19.csproj</Site>
     </PackageFlavour>
   </ItemGroup>
 
@@ -106,6 +110,10 @@ build.sh and build.ps1 wrap this file with friendlier flags; see ./build.sh --he
           ConsoleToMSBuild="true" StandardOutputImportance="low">
       <Output TaskParameter="ConsoleOutput" PropertyName="_PrintedVersion" />
     </Exec>
+    <!-- A flavour's version must start with its own major: publishing, say, 18.2.3 from the Umbraco 19
+         project would put a permanent, wrongly targeted 18.x package on nuget.org. -->
+    <Error Condition="!$(_PrintedVersion.Trim().StartsWith('%(SelectedFlavour.Identity).'))"
+           Text="The Umbraco %(SelectedFlavour.Identity) flavour (%(SelectedFlavour.Project)) has version '$(_PrintedVersion.Trim())'; it must start with '%(SelectedFlavour.Identity).'." />
     <Message Importance="high" Text="$(_PrintedVersion)" />
   </Target>
 
@@ -195,6 +203,8 @@ build.sh and build.ps1 wrap this file with friendlier flags; see ./build.sh --he
           ConsoleToMSBuild="true" StandardOutputImportance="low">
       <Output TaskParameter="ConsoleOutput" PropertyName="_UmbracoRange" />
     </Exec>
+    <Error Condition="!$(_Version.Trim().StartsWith('$(_Major).'))"
+           Text="The Umbraco $(_Major) flavour ($(_Project)) has version '$(_Version.Trim())'; it must start with '$(_Major).'." />
     <Message Importance="high" Text="    version $(_Version)" />
 
     <Exec Command="dotnet build &quot;$(_Project)&quot; -c $(Configuration) -v $(BuildVerbosity)" />

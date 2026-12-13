@@ -8,7 +8,7 @@
     to change. See Docs/multi-version-support.md for why the Umbraco majors build separately.
 
 .PARAMETER Major
-    Umbraco major(s) to build: 17, 18, or all. Default: all.
+    Umbraco major(s) to build: 17, 18, 19, or all. Default: all.
 
 .PARAMETER Configuration
     Build configuration. Default: Release.

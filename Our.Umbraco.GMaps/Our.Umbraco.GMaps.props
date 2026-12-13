@@ -1,7 +1,8 @@
 <!--
   Shared definition of the Our.Umbraco.GMaps package, imported by one project file per
-  supported Umbraco major. Each of those sets only what actually differs: the Umbraco
-  dependency range, the package version and description, and the compilation symbol.
+  supported Umbraco major. Each of those sets only what actually differs: the target
+  framework, the Umbraco dependency range, the package version and description, and the
+  compilation symbol.
 
   See Docs/multi-version-support.md for why there is a project file per major rather than
   a single project driven by a property.
@@ -9,7 +10,6 @@
 <Project>
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AddRazorSupportForMvc>true</AddRazorSupportForMvc>

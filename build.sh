@@ -27,7 +27,7 @@ usage() {
   cat <<'USAGE'
 
 Options:
-  --major <17|18|all>     Umbraco major(s) to build. Repeatable. Default: all
+  --major <17|18|19|all>  Umbraco major(s) to build. Repeatable. Default: all
   -c, --configuration <c> Build configuration. Default: Release
   -o, --output <dir>      Where to write the packages. Default: ./build-out
       --no-client         Skip the client build; reuse whatever is in wwwroot
