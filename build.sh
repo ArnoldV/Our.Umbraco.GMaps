@@ -27,7 +27,7 @@ usage() {
   cat <<'USAGE'
 
 Options:
-  --major <17|18|all>     Umbraco major(s) to build. Repeatable. Default: all
+  --major <17|18|19|all>  Umbraco major(s) to build. Repeatable. Default: all
   -c, --configuration <c> Build configuration. Default: Release
   -o, --output <dir>      Where to write the packages. Default: ./build-out
       --no-client         Skip the client build; reuse whatever is in wwwroot
@@ -48,7 +48,8 @@ add_major() {
   # 'all' means "whatever build.proj supports", expressed by leaving the property unset.
   [[ "$1" == "all" ]] && { MAJORS="all"; return; }
   [[ "$MAJORS" == "all" ]] && return
-  MAJORS="${MAJORS:+$MAJORS;}$1"
+  # %3B, not ";": MSBuild would read a raw ";" on its command line as the start of another property.
+  MAJORS="${MAJORS:+$MAJORS%3B}$1"
 }
 
 while [[ $# -gt 0 ]]; do

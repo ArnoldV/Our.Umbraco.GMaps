@@ -19,9 +19,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dotnet-version: ['10.x']
         # The package ships one flavour per supported Umbraco major, built from the same commit.
-        umbraco-major: ['17', '18']
+        umbraco-major: ['17', '18', '19']
 
     steps:
     - name: Checkout repository
@@ -30,11 +29,14 @@ jobs:
     - name: Fetch all history for all tags and branches
       run: git fetch --prune --unshallow
 
-    - name: Setup .NET Core SDK ${{ matrix.dotnet-version }}
+    # Umbraco 17 and 18 build on .NET 10, Umbraco 19 on .NET 11. Every leg gets both SDKs, which
+    # keeps the legs identical and lets the 19 leg run the tests against both flavours.
+    - name: Setup .NET SDKs
       uses: actions/setup-dotnet@v6
-
       with:
-        dotnet-version: ${{ matrix.dotnet-version }}
+        dotnet-version: |
+          10.x
+          11.x
 
     - name: Setup Node
       uses: actions/setup-node@v7
@@ -77,6 +79,14 @@ jobs:
     # backoffice client bundle, then builds and packs the selected Umbraco flavour.
     - name: Build and pack
       run: ./build.sh --major ${{ matrix.umbraco-major }} --configuration Release --output ${{ env.OUTPUT_PATH }}
+
+    # The unit tests run once, against Umbraco 19 (net11.0) and Umbraco 18 (net10.0). They are two
+    # projects because NuGet keys project references by PackageId and both flavours share one.
+    - name: Test package
+      if: matrix.umbraco-major == '19'
+      run: |
+        dotnet test Our.Umbraco.GMaps.Tests -c Release
+        dotnet test Our.Umbraco.GMaps.Tests.V18 -c Release
 
     - name: Publish to NuGet
       if: github.event_name == 'release'

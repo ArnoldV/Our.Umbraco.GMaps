@@ -4,11 +4,18 @@ Notable changes to Our.Umbraco.GMaps. See [Breaking changes](#breaking-changes) 
 page for what to watch for when upgrading across a major.
 
 Since Umbraco 17, one package flavour is built per supported Umbraco major from the same commit, so
-a change usually lands in two versions at once — `17.x.y` and `18.x.y`. Both are listed against each
-entry. See [Supporting Umbraco 17 and Umbraco 18](multi-version-support.md).
+a change usually lands in several versions at once — `17.x.y`, `18.x.y` and, from 19.0.0, `19.x.y`.
+Each is listed against the entry. See [Supporting Umbraco 17, 18 and 19](multi-version-support.md).
 
 > This page is mirrored at [Change log](https://github.com/ArnoldV/Our.Umbraco.GMaps/wiki/Change-Log) in the wiki, which is
 > where the rest of the documentation lives. Update both when adding an entry.
+
+## 19.0.0
+
+* New — **Umbraco 19 support.** A third package flavour, `19.x`, for Umbraco 19 sites, built for
+  .NET 11 from the same code as `17.x` and `18.x` and carrying every feature and fix up to
+  17.3.2 / 18.2.2. Install `19.x` on Umbraco 19, `18.x` on Umbraco 18 and `17.x` on Umbraco 17;
+  NuGet will not offer a package to the wrong major.
 
 ## 17.3.2 / 18.2.2
 
@@ -122,6 +129,7 @@ It was a `string`. Code that assigned or compared it as a string needs updating.
 
 | Umbraco | Package version |
 | ------- | --------------- |
+| 19      | `19.x`          |
 | 18      | `18.x`          |
 | 17      | `17.x`          |
 | 14 - 16 | `5.x`           |
