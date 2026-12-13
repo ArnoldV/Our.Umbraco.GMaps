@@ -29,5 +29,10 @@
     "lit": "^3.3.3",
     "typescript": "6.0.3",
     "vite": "^8.1.6"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.2",
+    "js-yaml": "^4.3.3",
+    "dompurify": "^3.5.1"
   }
 }
