@@ -10,12 +10,12 @@ Each is listed against the entry. See [Supporting Umbraco 17, 18 and 19](multi-v
 > This page is mirrored at [Change log](https://github.com/ArnoldV/Our.Umbraco.GMaps/wiki/Change-Log) in the wiki, which is
 > where the rest of the documentation lives. Update both when adding an entry.
 
-## 19.0.0 — unreleased
+## 19.0.0
 
 * New — **Umbraco 19 support.** A third package flavour, `19.x`, for Umbraco 19 sites, built for
   .NET 11 from the same code as `17.x` and `18.x` and carrying every feature and fix up to
   17.3.2 / 18.2.2. Install `19.x` on Umbraco 19, `18.x` on Umbraco 18 and `17.x` on Umbraco 17;
-  NuGet will not offer a package to the wrong major
+  NuGet will not offer a package to the wrong major.
 
 ## 17.3.2 / 18.2.2
 
@@ -129,6 +129,7 @@ It was a `string`. Code that assigned or compared it as a string needs updating.
 
 | Umbraco | Package version |
 | ------- | --------------- |
+| 19      | `19.x`          |
 | 18      | `18.x`          |
 | 17      | `17.x`          |
 | 14 - 16 | `5.x`           |
